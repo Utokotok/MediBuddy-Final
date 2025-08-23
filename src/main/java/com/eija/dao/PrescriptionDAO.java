@@ -30,7 +30,7 @@ public class PrescriptionDAO {
         return code + 1;
     }
 
-    public static void encodeProduct(int code, CartItem item) throws SQLException {
+    public static boolean encodeProduct(int code, CartItem item) throws SQLException {
         Connection connection = DatabaseConnection.getConnection();
         try{
             String query = "insert into redeem_code values (?, ?, ?, ?)";
@@ -41,23 +41,25 @@ public class PrescriptionDAO {
             statement.setInt(4, item.getQuantity());
             statement.executeUpdate();
         }catch (SQLIntegrityConstraintViolationException e){
-            System.out.println("Product already in prescription");
+            return false;
         } catch (SQLException e){
             DatabaseError.showError("Error in encoding products in redeem code", e.getErrorCode());
         }finally {
             connection.close();
         }
         System.out.println("Product successfully added to prescription");
+        return true;
     }
 
     public static void updateQuantity(int quantity, int code, CartItem item) throws SQLException {
         Connection connection = DatabaseConnection.getConnection();
         try{
-            String query = "update redeem_code set quantity = 100 where doctor_id = ? and code = ? and product_id = ?";
+            String query = "update redeem_code set quantity = ? where doctor_id = ? and code = ? and product_id = ?";
             PreparedStatement statement = connection.prepareStatement(query);
-            statement.setInt(1, DoctorAccount.getId());
-            statement.setInt(2, code);
-            statement.setInt(3, item.getProduct().getId());
+            statement.setInt(1, quantity);
+            statement.setInt(2, DoctorAccount.getId());
+            statement.setInt(3, code);
+            statement.setInt(4, item.getProduct().getId());
             statement.executeUpdate();
         }catch (SQLException e){
             DatabaseError.showError("Error in updating quantity", e.getErrorCode());

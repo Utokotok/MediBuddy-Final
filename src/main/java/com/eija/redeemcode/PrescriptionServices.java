@@ -31,8 +31,11 @@ public class PrescriptionServices {
             return;
         }
 
-        PrescriptionDAO.encodeProduct(prescription.getCode(), new CartItem(ProductCatalog.getProductsList().get(input - 1), quantity));
-        System.out.printf("Successfully added %s - %d tablets to code %d\n", ProductCatalog.getProductsList().get(input -1).getName(), quantity, prescription.getCode());
+        if(PrescriptionDAO.encodeProduct(prescription.getCode(), new CartItem(ProductCatalog.getProductsList().get(input - 1), quantity))){
+            System.out.printf("Successfully added %s - %d tablets to code %d\n", ProductCatalog.getProductsList().get(input -1).getName(), quantity, prescription.getCode());
+        }else{
+            System.out.println("Product already in cart");
+        }
     }
 
     public static void createList() throws SQLException {
@@ -121,7 +124,7 @@ public class PrescriptionServices {
         }
     }
 
-    private static ArrayList<Integer> getCodeList(){
+    public static ArrayList<Integer> getCodeList(){
         ArrayList<Integer> codeList = new ArrayList<>();
         for(Prescription prescription : PrescriptionList.getPrescriptionList()){
             codeList.add(prescription.getCode());

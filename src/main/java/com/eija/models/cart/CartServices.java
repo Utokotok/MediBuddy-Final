@@ -30,8 +30,13 @@ public class CartServices {
 
         //Adds to accountCart and modifies quantity
         AccountCart.addToCart(new CartItem(product, 1));
-        CartDAO.addToCart(product.getId());
-        modifyQuantity(AccountCart.getCart().size());
+        if(CartDAO.addToCart(product.getId())){
+            modifyQuantity(AccountCart.getCart().size());
+        } else{
+            System.out.println("Product already in cart");
+        }
+
+
     }
 
 

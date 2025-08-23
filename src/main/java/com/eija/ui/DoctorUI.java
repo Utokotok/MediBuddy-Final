@@ -66,12 +66,13 @@ public class DoctorUI {
             System.out.println("==========================================");
             int i = 1;
             for(Prescription prescription : PrescriptionList.getPrescriptionList()){
-                System.out.println("     [" + i  + "]");
+                System.out.printf("[%d] Code %d [%d]\n", i, prescription.getCode(), i);
                 i++;
             }
+
             System.out.println(" [0] Return [0]");
             System.out.println("==========================================");
-            int input = InputHelper.getRangedInt("➤ Select a prescription [0 - " + i + "]: ", 0, i);
+            int input = InputHelper.getRangedInt("➤ Select a prescription: ", 0, PrescriptionList.getPrescriptionList().size());
             if(input == 0){
                 System.out.println("Returning...");
                 return;
@@ -84,10 +85,6 @@ public class DoctorUI {
     private static void prescriptionMenu(int index) throws SQLException {
         while(true){
             PrescriptionDAO.loadPrescriptionList();
-            if(PrescriptionList.getPrescriptionList().isEmpty()){
-                System.out.println("You do not have any prescription list, returning");
-                return;
-            }
 
             System.out.println("==========================================");
             System.out.printf("    \uD83C\uDFE5Prescription Code: %d\n", PrescriptionList.getPrescriptionList().get(index - 1).getCode());
@@ -109,14 +106,17 @@ public class DoctorUI {
                 case 1 -> {
                     PrescriptionDAO.loadPrescriptionList();
                     PrescriptionServices.addToList(PrescriptionList.getPrescriptionList().get(index - 1));
+                    return;
                 }
                 case 2 -> {
                     PrescriptionDAO.loadPrescriptionList();
                     PrescriptionServices.modifyQuantity(PrescriptionList.getPrescriptionList().get(index - 1));
+                    return;
                 }
                 case 3 -> {
                     PrescriptionDAO.loadPrescriptionList();
                     PrescriptionServices.removeFromList(PrescriptionList.getPrescriptionList().get(index - 1));
+                    return;
                 }
                 case 0 -> {
                     System.out.println("Returning...");

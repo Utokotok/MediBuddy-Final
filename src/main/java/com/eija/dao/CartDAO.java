@@ -8,10 +8,7 @@ import com.eija.models.product.ProductCatalog;
 import com.eija.utilities.DatabaseConnection;
 import com.eija.utilities.DatabaseError;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 
 public class CartDAO {
     /**
@@ -78,7 +75,7 @@ public class CartDAO {
      * </p>
      * @param productId what product to add
      * */
-    public static void addToCart(int productId) throws SQLException {
+    public static boolean addToCart(int productId) throws SQLException {
         Connection connection = DatabaseConnection.getConnection();
         try{
             String query = "insert into customer_cart values (?, ?, 1)";
@@ -86,11 +83,15 @@ public class CartDAO {
             statement.setInt(1, CustomerAccount.getId());
             statement.setInt(2, productId);
             statement.executeUpdate();
-        } catch (SQLException e) {
+        } catch (SQLIntegrityConstraintViolationException e){
+            return false;
+        }catch (SQLException e) {
             DatabaseError.showError("Error adding product to cart", e.getErrorCode());
+            return false;
         }finally {
             connection.close();
         }
+        return true;
     }
 
     /**
