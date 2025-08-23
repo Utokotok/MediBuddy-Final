@@ -6,25 +6,32 @@ import com.eija.models.product.Product;
 import java.util.ArrayList;
 
 public class PrescriptionList {
-    private static ArrayList<CartItem> prescriptionList;
-    
-    static public void clearList(){
-        prescriptionList.clear();
-    }
+    private static ArrayList<Prescription> prescriptionList = new ArrayList<>();
 
-    public static ArrayList<CartItem> getPrescriptionList(){
+    public static ArrayList<Prescription> getPrescriptionList(){
         return prescriptionList;
     }
 
-    static public void addToList(CartItem item){
-        prescriptionList.add(item);
+    public static void clearList(){
+        prescriptionList.clear();
     }
 
-    static public void removeToList(CartItem item){
-        prescriptionList.add(item);
+    public static void addToList(Prescription prescription){
+        prescriptionList.add(prescription);
     }
 
-    static public void changeQuantity(int cartIndex, int quantity){
-        prescriptionList.get(cartIndex - 1).changeQuantity(quantity);
+    public static void removeList(int listIndex){
+        prescriptionList.remove(listIndex);
     }
+
+    public static void showList(){
+        for(Prescription prescription : prescriptionList){
+            System.out.printf("Redeem code: %d\n", prescription.getCode());
+            for(CartItem item : prescription.getPrescriptionList()){
+                System.out.println(item.getProduct().getName());
+                System.out.println(item.getQuantity());
+            }
+        }
+    }
+
 }
