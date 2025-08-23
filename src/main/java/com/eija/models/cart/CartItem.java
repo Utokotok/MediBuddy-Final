@@ -42,5 +42,13 @@ public class CartItem {
         updateTotalPrice();
     }
 
+    /**
+     * <p>
+     *     For doctors
+     * </p>
+     * */
+    public void changeQuantity(int quantity){
+        this.quantity = quantity;
+    }
 
 }

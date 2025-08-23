@@ -2,6 +2,7 @@ package com.eija.ui;
 
 import com.eija.authentication.LoginService;
 import com.eija.authentication.SignupService;
+import com.eija.enums.UserType;
 import com.eija.utilities.InputHelper;
 
 import java.sql.SQLException;
@@ -24,9 +25,12 @@ public class AuthUI {
 
             switch (input) {
                 case 1 -> {
-                    if (LoginService.loginAccount()) {
-                        SessionUI.dashBoard();
-                    }else {
+                    UserType userType = LoginService.loginAccount();
+                    if (userType == UserType.CUSTOMER) {
+                        CustomerUI.dashBoard();
+                    }else if(userType == UserType.DOCTOR){
+                        DoctorUI.dashBoard();
+                    }else{
                         System.out.println("==========================================");
                         System.out.println("Invalid login credentials.");
                     }

@@ -65,6 +65,29 @@ public class AccountDAO {
         return true;
     }
 
+    public static boolean doctorLogin(String username, String password) throws SQLException {
+        try{
+            Connection connection = DatabaseConnection.getConnection();
+            String SQLStatement = "SELECT * FROM doctor_account WHERE username = ? AND password = ?";
+            PreparedStatement statement = connection.prepareStatement(SQLStatement);
+            statement.setString(1, username);
+            statement.setString(2, password);
+
+            ResultSet result = statement.executeQuery();
+
+            if (result.next()) {
+                setSession(connection, username, password);
+            } else {
+                return false;
+            }
+        }catch (SQLException e){
+            DatabaseError.showError("Error fetching account information", e.getErrorCode());
+            return false;
+        }
+        return true;
+    }
+
+
     /**
      * <p>
      *     This is a function for encoding a customer account information to static attributes of CustomerAccount, given that the username and password is a match.

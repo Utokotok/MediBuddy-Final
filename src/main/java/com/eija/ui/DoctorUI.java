@@ -5,15 +5,14 @@ import com.eija.utilities.InputHelper;
 
 import java.sql.SQLException;
 
-public class SessionUI {
-
+public class DoctorUI {
     static void dashBoard() throws SQLException {
         while(true){
             System.out.println("==========================================");
             System.out.println("    \uD83C\uDFE5Welcome to MediBuddy");
             System.out.println("==========================================");
             System.out.println(" [1] Products [1]");
-            System.out.println(" [2] Cart [2]");
+            System.out.println(" [2] Create prescription code [2]");
             System.out.println(" [3] Account Details [3]");
             System.out.println(" [0] Log out [0]");
             System.out.println("==========================================");
@@ -37,5 +36,4 @@ public class SessionUI {
             }
         }
     }
-
 }
