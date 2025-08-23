@@ -8,12 +8,11 @@ public class DoctorAccount {
     static private String phoneNum;
     static private int age;
 
-    public static void setDoctorSession(int _id, String _username, String _password, String _fullName, String _phoneNum){
+    public static void setDoctorSession(int _id, String _username, String _password, String _fullName){
         username = _username;
         id = _id;
         password = _password;
         fullName = _fullName;
-        phoneNum = _phoneNum;
     }
 
     public static int getId(){
@@ -30,9 +29,5 @@ public class DoctorAccount {
 
     public static String getUsername(){
         return username;
-    }
-
-    public static String getPhoneNum(){
-        return phoneNum;
     }
 }

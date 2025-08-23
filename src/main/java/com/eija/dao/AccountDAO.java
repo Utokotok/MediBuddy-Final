@@ -2,6 +2,7 @@ package com.eija.dao;
 
 import java.sql.*;
 
+import com.eija.models.account.DoctorAccount;
 import com.eija.utilities.DatabaseConnection;
 import com.eija.models.account.CustomerAccount;
 import com.eija.utilities.DatabaseError;
@@ -54,7 +55,7 @@ public class AccountDAO {
             ResultSet result = statement.executeQuery();
 
             if (result.next()) {
-                setSession(connection, username, password);
+                setCustomerSession(connection, username, password);
             } else {
                 return false;
             }
@@ -65,7 +66,7 @@ public class AccountDAO {
         return true;
     }
 
-    public static boolean doctorLogin(String username, String password) throws SQLException {
+    public static boolean doctorLogin(String username, String password) {
         try{
             Connection connection = DatabaseConnection.getConnection();
             String SQLStatement = "SELECT * FROM doctor_account WHERE username = ? AND password = ?";
@@ -74,9 +75,8 @@ public class AccountDAO {
             statement.setString(2, password);
 
             ResultSet result = statement.executeQuery();
-
             if (result.next()) {
-                setSession(connection, username, password);
+                setDoctorSession(connection, username, password);
             } else {
                 return false;
             }
@@ -96,7 +96,7 @@ public class AccountDAO {
      * @param username input username
      * @param password input password
      * */
-    private static void setSession(Connection connection, String username, String password) throws SQLException{
+    private static void setCustomerSession(Connection connection, String username, String password) throws SQLException{
         try{
             String query = "select * from customer_account where username = ?";
             PreparedStatement statement = connection.prepareStatement(query);
@@ -124,7 +124,27 @@ public class AccountDAO {
         }
     }
 
+    private static void setDoctorSession(Connection connection, String username, String password) throws SQLException{
+        try{
+            String query = "select * from doctor_account where username = ?";
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setString(1, username);
+            ResultSet result = statement.executeQuery();
 
+            int id = 0;
+            String fullName = "";
+
+            if(result.next()){
+                id = result.getInt("doctor_id");
+                fullName = result.getString("full_name");
+            }
+            DoctorAccount.setDoctorSession(id, username, password, fullName);
+        } catch (SQLException e){
+            DatabaseError.showError("Error fetching account information", e.getErrorCode());
+        }finally {
+            connection.close();
+        }
+    }
 
 
 }

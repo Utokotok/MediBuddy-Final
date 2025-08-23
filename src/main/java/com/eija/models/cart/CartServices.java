@@ -161,7 +161,7 @@ public class CartServices {
         //Add to local cart
         AccountCart.addToCart(new CartItem(product, quantity));
         //Modify quantity
-        System.out.printf("%s - %d tablets successfully added to cart\n", product.getName(), quantity);
+        System.out.printf("Adding %s - %d tablets to cart...\n", product.getName(), quantity);
         CartDAO.addToCart(product.getId());
         AccountCart.getCart().getLast().modifyQuantity(quantity);
     }

@@ -24,7 +24,7 @@ public class LoginService {
         String password = InputHelper.getValidString();
 
         if(username.startsWith("--")){
-            if(AccountDAO.doctorLogin(username, username)) return UserType.DOCTOR;
+            if(AccountDAO.doctorLogin(username, password)) return UserType.DOCTOR;
             return null;
         } else{
             if(AccountDAO.authLogin(username, password)) return UserType.CUSTOMER;

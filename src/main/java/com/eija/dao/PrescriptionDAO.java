@@ -11,7 +11,7 @@ import com.eija.utilities.DatabaseError;
 import java.sql.*;
 import java.util.ArrayList;
 
-public class RedeemCodeDAO {
+public class PrescriptionDAO {
     public static int generateCode() throws SQLException {
         Connection connection = DatabaseConnection.getConnection();
         int code = 0;
@@ -40,11 +40,14 @@ public class RedeemCodeDAO {
             statement.setInt(3, item.getProduct().getId());
             statement.setInt(4, item.getQuantity());
             statement.executeUpdate();
-        }catch (SQLException e){
+        }catch (SQLIntegrityConstraintViolationException e){
+            System.out.println("Product already in prescription");
+        } catch (SQLException e){
             DatabaseError.showError("Error in encoding products in redeem code", e.getErrorCode());
         }finally {
             connection.close();
         }
+        System.out.println("Product successfully added to prescription");
     }
 
     public static void updateQuantity(int quantity, int code, CartItem item) throws SQLException {
@@ -71,6 +74,7 @@ public class RedeemCodeDAO {
             statement.setInt(1, DoctorAccount.getId());
             statement.setInt(2, item.getProduct().getId());
             statement.setInt(3, code);
+            statement.executeUpdate();
         }catch (SQLException e){
             DatabaseError.showError("Error in removing product", e.getErrorCode());
         }finally {
@@ -78,7 +82,23 @@ public class RedeemCodeDAO {
         }
     }
 
+    public static void removePrescription(int code) throws SQLException {
+        Connection connection = DatabaseConnection.getConnection();
+        try{
+            String query = "delete from redeem_code where doctor_id = ? and code = ?";
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setInt(1, DoctorAccount.getId());
+            statement.setInt(2, code);
+            statement.executeUpdate();
+        }catch (SQLException e){
+            DatabaseError.showError("Error in removing prescription", e.getErrorCode());
+        }finally {
+            connection.close();
+        }
+    }
+
     public static void loadPrescriptionList() throws SQLException {
+        PrescriptionList.clearList();
         Connection connection = DatabaseConnection.getConnection();
         try {
             for(int code : getCodeList()){
@@ -89,7 +109,7 @@ public class RedeemCodeDAO {
                 statement.setInt(2, code);
                 ResultSet resultSet = statement.executeQuery();
                 while (resultSet.next()){
-                    cartList.add(new CartItem(ProductCatalog.getProductsList().get(resultSet.getInt("product_id")), resultSet.getInt("quantity")));
+                    cartList.add(new CartItem(ProductCatalog.getProductsList().get(resultSet.getInt("product_id") - 1), resultSet.getInt("quantity")));
                 }
                 PrescriptionList.addToList(new Prescription(cartList, code));
             }
