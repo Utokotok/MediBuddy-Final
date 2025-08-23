@@ -42,6 +42,7 @@ public class SignupService {
         }
 
         System.out.print(" ➤ Enter Address   : ");
+        InputHelper.flushScanner();
         String address = InputHelper.getValidString();
         System.out.println("==========================================");
 
