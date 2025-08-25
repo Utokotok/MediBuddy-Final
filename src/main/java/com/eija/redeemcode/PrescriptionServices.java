@@ -185,7 +185,7 @@ public class PrescriptionServices {
         int i = 1;
 
         for(CartItem item : prescription.getPrescriptionList()){
-            System.out.printf("| %d | %-24s | %03d tablets |\n",
+            System.out.printf("| %d | %-24s | %04d tablets |\n",
                     i,
                     item.getProduct().getName(),
                     item.getQuantity());

@@ -132,7 +132,7 @@ public class ShopUI {
             ProductServices.showFullDescription(ProductCatalog.getProductsList().get(selectedId - 1));
             System.out.println("| 0 | Return");
             System.out.println("------------------------------------------");
-            int input = InputHelper.getRangedInt("➡️ Select 0 to return: ", 0);
+            int input = InputHelper.getZero("➡️ Select 0 to return: ");
             if(input == 0){
                 System.out.println("------------------------------------------");
                 System.out.println("🔄 Returning to product selection...");

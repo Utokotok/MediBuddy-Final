@@ -129,7 +129,7 @@ public class CartServices {
         if(code == 0) return;
 
         if(CartDAO.verifyRedeemCode(code)){
-            System.out.println("\n+--------------------------------------+");
+            System.out.println("+--------------------------------------+");
             System.out.println("   🟢 Successfully redeemed code 🟢");
             System.out.println("+--------------------------------------+");
         }else{
@@ -205,7 +205,8 @@ public class CartServices {
             if(item.getProduct().equals(product)){
                 System.out.printf(" ➤ %s already in cart!\n", product.getName());
                 System.out.printf(" + Adding %d tablets to order quantity instead...\n", quantity);
-                item.modifyQuantity(item.getQuantity() + quantity);
+                System.out.println("------------------------------------------");
+                item.modifyQuantity(product.getId(), item.getQuantity() + quantity);
                 return;
             }
         }
@@ -213,9 +214,9 @@ public class CartServices {
         //Add to local cart
         AccountCart.addToCart(new CartItem(product, quantity));
         //Modify quantity
-        System.out.printf("| %-24s | %03d Added |\n", product.getName(), quantity);
+        System.out.printf("| %-24s |%04d pc(s) |\n", product.getName(), quantity);
         CartDAO.addToCart(product.getId());
-        AccountCart.getCart().getLast().modifyQuantity(quantity);
+        AccountCart.getCart().getLast().modifyQuantity(product.getId(), quantity);
     }
 
     private static int getCartIndex(){

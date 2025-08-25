@@ -22,16 +22,6 @@ public class ProductServices {
         System.out.println("------------------------------------------");
     }
 
-    public static void showShortDescription(Product product){
-        System.out.printf("| %02d | ➝ %s\n", product.getId(), product.getName());
-    }
-
-    public static void showFullProducts(ArrayList<Product> productList){
-        for(Product product : productList){
-            showFullDescription(product);
-        }
-    }
-
     public static void showShortProducts(ArrayList<Product> productList) throws SQLException {
         ProductCategory category = productList.getFirst().getCategory();
         System.out.println("\n+--------------------------------------------------------+");

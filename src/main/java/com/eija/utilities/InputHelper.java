@@ -3,6 +3,8 @@ package com.eija.utilities;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class InputHelper {
     static Scanner scanner = new Scanner(System.in);
@@ -70,13 +72,29 @@ public class InputHelper {
                 if(list.contains(input) || input == 0){
                     return input;
                 } else{
-                    throw new Exception();
+                    System.out.println("❗ Please select a valid product ID ❗");
                 }
             } catch (InputMismatchException e) {
                 scanner.nextLine();
                 System.out.println("❗ Please select a valid product ID ❗");
-            } catch (Exception e) {
-                System.out.println("❗ Please select a valid product ID ❗");
+            }
+        }
+    }
+
+    public static int getZero(String prompt){
+        int input;
+        while(true){
+            try{
+                System.out.print(prompt);
+                input = scanner.nextInt();
+                if(input == 0 ){
+                    return input;
+                } else{
+                    System.out.println("❗ Please select a valid product ID ❗");
+                }
+            } catch (InputMismatchException e) {
+                flushScanner();
+                System.out.println("❗ Invalid input. Please enter a number ❗");
             }
         }
     }
@@ -92,6 +110,18 @@ public class InputHelper {
             System.out.println("------------------------------------------");
             System.out.println("❗ Invalid input. Please enter a number ❗");
             return -1;
+        }
+    }
+
+    public static String getValidAuthInput(){
+        String username = getValidString();
+        Pattern pattern = Pattern.compile(".*[A-Z].*");
+        Matcher matcher = pattern.matcher(username);
+        if(matcher.matches()){
+            System.out.println("❗ Username and password are not case-sensitive ❗");
+            return null;
+        } else{
+            return username;
         }
     }
 
