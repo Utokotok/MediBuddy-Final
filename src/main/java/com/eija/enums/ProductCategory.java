@@ -11,6 +11,7 @@ public enum ProductCategory {
     SUPPLEMENT(8);
 
     final int productCategory;
+    private static ProductCategory currentCategory;
 
     ProductCategory(int productCategory){
         this.productCategory = productCategory;
@@ -19,6 +20,14 @@ public enum ProductCategory {
     int getCategoryNumber(){
         return productCategory;
     }
+    public static void setCurrentCategory(ProductCategory category) {
+        currentCategory = category;
+    }
+
+    public static ProductCategory getCurrentCategory() {
+        return currentCategory;
+    }
+
 
     /**
      * <p>
@@ -47,13 +56,14 @@ public enum ProductCategory {
     }
 
     public static void showCategory() {
-        System.out.println("==========================================");
-        System.out.println("         🏥 MediBuddy - Categories        ");
-        System.out.println("==========================================");
-        System.out.println(">>> Product Categories <<<");
+        System.out.println("\n+----------------------------------------+");
+        System.out.println("|       🩹 MediBuddy - Categories        |");
+        System.out.println("+----------------------------------------+");
+        System.out.println("| ID | Product Name                      |");
+        System.out.println("+----------------------------------------+");
 
         for(ProductCategory category : ProductCategory.values()){
-            System.out.printf("[%d] %s [%d]\n", category.getCategoryNumber(), (ProductCategory.getCategoryString(category)), category.getCategoryNumber());
+            System.out.printf("| %02d | ➝ %s\n", category.getCategoryNumber(), (ProductCategory.getCategoryString(category)));
         }
     }
 }

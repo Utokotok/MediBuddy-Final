@@ -16,12 +16,12 @@ public class LoginService {
      * */
     public static UserType loginAccount() throws SQLException {
         InputHelper.flushScanner();
-        System.out.println("==========================================");
+        System.out.println("--------------------------------------");
         System.out.print(" ➤ Enter Username : ");
         String username = InputHelper.getValidString();
-        System.out.println("==========================================");
         System.out.print(" ➤ Enter Password : ");
         String password = InputHelper.getValidString();
+        System.out.println("--------------------------------------");
 
         if(username.startsWith("--")){
             if(AccountDAO.doctorLogin(username, password)) return UserType.DOCTOR;

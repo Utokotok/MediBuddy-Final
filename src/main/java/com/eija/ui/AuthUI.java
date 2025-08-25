@@ -13,15 +13,15 @@ public class AuthUI {
      * */
     public static void loginOrSignup() throws SQLException {
         while (true) {
-            System.out.println("==========================================");
-            System.out.println("    \uD83C\uDFE5Welcome to MediBuddy");
-            System.out.println("==========================================");
-            System.out.println("  [1] Log in [1]");
-            System.out.println("  [2] Sign up [2]");
-            System.out.println("  [0] Exit program [0]");
-            System.out.println("==========================================");
+            System.out.println("\n+------------------------------------+");
+            System.out.println("|      🏨 MediBuddy Pharmacy 🏨      |");
+            System.out.println("+------------------------------------+");
+            System.out.println("| 1 | Log in                         |");
+            System.out.println("| 2 | Sign up                        |");
+            System.out.println("| 0 | Exit                           |");
+            System.out.println("+------------------------------------+");
 
-            int input = InputHelper.getRangedInt("➤ Select desired action [0 - 2]: ", 0, 2);
+            int input = InputHelper.getRangedInt("➡️ Select desired action [0 - 2]: ", 0, 2);
 
             switch (input) {
                 case 1 -> {
@@ -31,22 +31,19 @@ public class AuthUI {
                     }else if(userType == UserType.DOCTOR){
                         DoctorUI.dashBoard();
                     }else{
-                        System.out.println("==========================================");
-                        System.out.println("Invalid login credentials.");
+                        System.out.println("    ❗ Invalid login credentials ❗     ");
+                        System.out.println("--------------------------------------");
                     }
                 }
                 case 2 -> {
                     if (SignupService.createAccount()){
-                        System.out.println("==========================================");
-                        System.out.println("Account registered successfully.");
-                        System.out.println("Redirecting you to main menu");
-                    } else {
-                        System.out.println("==========================================");
-                        System.out.println("Error in registering a new account. Please try again.");
+                        System.out.println("--------------------------------------");
+                        System.out.println("🟢 Account registered successfully 🟢");
+                        System.out.println("🟢 Redirecting you to main menu... 🟢");
                     }
                 }
                 case 0 -> {
-                    System.out.println("Thank you for using MediBuddy! Exiting...");
+                    System.out.println("✨ Thank you for using MediBuddy ✨\n   Exiting...");
                     return;
                 }
             }

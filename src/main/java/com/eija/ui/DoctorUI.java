@@ -13,16 +13,16 @@ import java.sql.SQLException;
 public class DoctorUI {
     public static void dashBoard() throws SQLException {
         while(true){
-            System.out.println("==========================================");
-            System.out.println("    \uD83C\uDFE5Welcome to MediBuddy");
-            System.out.println("==========================================");
-            System.out.println(" [1] Show prescriptions [1]");
-            System.out.println(" [2] Create new prescription [2]");
-            System.out.println(" [3] Remove a prescription [3]");
-            System.out.println(" [0] Log out [0]");
-            System.out.println("==========================================");
+            System.out.println("\n+------------------------------------+");
+            System.out.println("|     🏥 Welcome to MediBuddy 🏥     |");
+            System.out.println("+------------------------------------+");
+            System.out.println("| 1 | Show prescriptions             |");
+            System.out.println("| 2 | Create new prescription        |");
+            System.out.println("| 3 | Remove a prescription          |");
+            System.out.println("| 0 | Log out                        |");
+            System.out.println("+------------------------------------+");
 
-            int input = InputHelper.getRangedInt("➤ Enter desired action [0 - 1]: ", 0, 3);
+            int input = InputHelper.getRangedInt("➡️ Enter desired action [0 - 3]: ", 0, 3);
 
             switch (input) {
                 case 1 -> {
@@ -39,13 +39,16 @@ public class DoctorUI {
                     ProductDAO.loadProducts();
                     PrescriptionDAO.loadPrescriptionList();
                     if(PrescriptionList.getPrescriptionList().isEmpty()){
-                        System.out.println("You do not have any prescription list");
+                        System.out.println("\n--------------------------------------");
+                        System.out.println("⚠️ You do not have any prescription list ⚠️");
+                        System.out.println("--------------------------------------");;
                         continue;
                     }
                     PrescriptionServices.removeList();
                 }
                 case 0 -> {
-                    System.out.println("Account successfully logged out");
+                    System.out.println("--------------------------------------");
+                    System.out.println("🟢 Account successfully logged out");
                     return;
                 }
             }
@@ -57,24 +60,25 @@ public class DoctorUI {
         while(true){
             PrescriptionDAO.loadPrescriptionList();
             if(PrescriptionList.getPrescriptionList().isEmpty()){
-                System.out.println("You do not have any prescription list, returning");
+                System.out.println("🔄 You do not have any prescription list, returning");
                 return;
             }
 
-            System.out.println("==========================================");
-            System.out.println("    \uD83C\uDFE5Welcome to MediBuddy");
-            System.out.println("==========================================");
+            System.out.println("\n--------------------------------------");
+            System.out.println("      📋 Prescription Codes 📋        ");
+            System.out.println("--------------------------------------");
             int i = 1;
             for(Prescription prescription : PrescriptionList.getPrescriptionList()){
-                System.out.printf("[%d] Code %d [%d]\n", i, prescription.getCode(), i);
+                System.out.printf(" ➤ | %d | Code %d \n", i, prescription.getCode());
                 i++;
             }
 
-            System.out.println(" [0] Return [0]");
-            System.out.println("==========================================");
-            int input = InputHelper.getRangedInt("➤ Select a prescription: ", 0, PrescriptionList.getPrescriptionList().size());
+            System.out.println(" ➤ | 0 | Return");
+            System.out.println("--------------------------------------");
+            int input = InputHelper.getRangedInt("➡️ Select a prescription: ", 0, PrescriptionList.getPrescriptionList().size());
             if(input == 0){
-                System.out.println("Returning...");
+                System.out.println("--------------------------------------");
+                System.out.println("🔄 Returning...");
                 return;
             }
             prescriptionMenu(input);
@@ -86,20 +90,20 @@ public class DoctorUI {
         while(true){
             PrescriptionDAO.loadPrescriptionList();
 
-            System.out.println("==========================================");
-            System.out.printf("    \uD83C\uDFE5Prescription Code: %d\n", PrescriptionList.getPrescriptionList().get(index - 1).getCode());
-            System.out.println("==========================================");
+            System.out.println("\n+--------------------------------------------+");
+            System.out.printf("|          ℞ Prescription Code: %d ℞          |\n", PrescriptionList.getPrescriptionList().get(index - 1).getCode());
             PrescriptionServices.showProducts(PrescriptionList.getPrescriptionList().get(index - 1));
 
-            System.out.println("==========================================");
-            System.out.println(" [1] Add product [1]");
-            System.out.println(" [2] Modify quantity [2]");
-            System.out.println(" [3] Remove product [3]");
-            System.out.println(" [0] Return [0]");
-            System.out.println("==========================================");
-            int input = InputHelper.getRangedInt("➤ Enter desired action [0 - 3]: ", 0, 3);
+            System.out.println("+--------------------------------------------+");
+            System.out.println("| 1 | Add product                            |");
+            System.out.println("| 2 | Modify quantity                        |");
+            System.out.println("| 3 | Remove product                         |");
+            System.out.println("| 0 | Return                                 |");
+            System.out.println("+--------------------------------------------+");
+            int input = InputHelper.getRangedInt("➡️ Enter desired action [0 - 3]: ", 0, 3);
             if(input == 0){
-                System.out.println("Returning");
+                System.out.println("--------------------------------------");
+                System.out.println("🔄 Returning");
                 return;
             }
             switch (input){
@@ -119,7 +123,7 @@ public class DoctorUI {
                     return;
                 }
                 case 0 -> {
-                    System.out.println("Returning...");
+                    System.out.println("🔄 Returning...");
                     return;
                 }
             }

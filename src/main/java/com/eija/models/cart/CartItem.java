@@ -34,7 +34,10 @@ public class CartItem {
 
     void modifyQuantity(int inputQuantity) throws SQLException {
         if(inputQuantity > product.getStocks()){
-            System.out.printf("Product does not have enough stocks, adding remaining stocks (%d) instead\n", this.product.getStocks());
+            System.out.println("------------------------------------------");
+            System.out.println("⚠️ Product does not have enough stocksa ⚠️");
+            System.out.printf("  adding remaining stocks (%d) instead\n", this.product.getStocks());
+            System.out.println("------------------------------------------");
             inputQuantity = this.getProduct().getStocks();
         }
         quantity = inputQuantity;

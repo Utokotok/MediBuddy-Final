@@ -22,10 +22,12 @@ public class InputHelper {
             try {
                 int input = scanner.nextInt();
                 if (input >= min && input <= max) return input;
-                System.out.println("Please enter a number between " + min + " and " + max + ".\n");
+                System.out.println("❗ Please enter a number between " + min + " and " + max + " ❗");
+                System.out.println("------------------------------------------");
             } catch (InputMismatchException e) {
                 scanner.nextLine();
-                System.out.println("Invalid input. Please enter a number.\n");
+                System.out.println("------------------------------------------");
+                System.out.println("❗ Invalid input. Please enter a number ❗");
             }
         }
     }
@@ -44,10 +46,10 @@ public class InputHelper {
             try {
                 int input = scanner.nextInt();
                 if (input >= min) return input;
-                System.out.println("Please enter a number greater than " + min + ".\n");
+                System.out.println("❗ Please enter a number greater than " + min + " ❗\n");
             } catch (InputMismatchException e) {
                 scanner.nextLine();
-                System.out.println("Invalid input. Please enter a number.\n");
+                System.out.println("❗ Invalid input. Please enter a number ❗\n");
             }
         }
     }
@@ -72,24 +74,24 @@ public class InputHelper {
                 }
             } catch (InputMismatchException e) {
                 scanner.nextLine();
-                System.out.println("Please select a valid product ID");
+                System.out.println("❗ Please select a valid product ID ❗");
             } catch (Exception e) {
-                System.out.println("Please select a valid product ID");
+                System.out.println("❗ Please select a valid product ID ❗");
             }
         }
     }
 
     public static int getValidInt(String prompt){
         int input = 0;
-        while (true) {
-            System.out.print(prompt);
-            try {
-                input = scanner.nextInt();
-                return input;
-            } catch (InputMismatchException e) {
-                scanner.nextLine();
-                System.out.println("Invalid input. Please enter a number.\n");
-            }
+        System.out.print(prompt);
+        try {
+            input = scanner.nextInt();
+            return input;
+        } catch (InputMismatchException e) {
+            scanner.nextLine();
+            System.out.println("------------------------------------------");
+            System.out.println("❗ Invalid input. Please enter a number ❗");
+            return -1;
         }
     }
 

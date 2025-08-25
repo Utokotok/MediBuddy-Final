@@ -11,21 +11,22 @@ import java.sql.SQLException;
 public class CartUI {
     static void selectCartAction() throws SQLException {
         while(true){
-            System.out.println("==========================================");
-            System.out.println("         \uD83C\uDFE5 MediBuddy - Cart");
-            System.out.println("==========================================");
-            System.out.println("[1] Show items in cart [1]");
-            System.out.println("[2] Modify item quantity [2]");
-            System.out.println("[3] Remove an item [3]");
-            System.out.println("[4] Reedem prescription code [4]");
-            System.out.println("[5] Complete order [5]");
-            System.out.println("[0] Return to dashboard [0]");
-
-            int input = InputHelper.getRangedInt("➤ Enter desired action [0 - 5]: ", 0, 5);
+            System.out.println("\n+------------------------------------+");
+            System.out.println("|       🛒 MediBuddy - Cart 🛒       |");
+            System.out.println("+------------------------------------+");
+            System.out.println("| 1 | ➝ Show items in cart           |");
+            System.out.println("| 2 | ➝ Modify item quantity         |");
+            System.out.println("| 3 | ➝ Remove an item               |");
+            System.out.println("| 4 | ➝ Redeem prescription code     |");
+            System.out.println("| 5 | ➝ Complete order               |");
+            System.out.println("| 0 | ➝ Return to dashboard          |");
+            System.out.println("+------------------------------------+");
+            int input = InputHelper.getRangedInt("➡️ Enter desired action [0 - 5]: ", 0, 5);
 
             switch (input){
                 case 0 -> {
-                    System.out.println("Returning to dashboard...");
+                    System.out.println("--------------------------------------");
+                    System.out.println("🔄 Returning to dashboard...");
                     return;
                 }
                 case 1 -> {

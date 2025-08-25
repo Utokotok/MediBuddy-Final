@@ -23,7 +23,9 @@ public class CartServices {
         //Checks if product is already in cart
         for(int i = 0; i < AccountCart.getCart().size(); i++){
             if(AccountCart.getCart().get(i).getProduct().equals(product)){
-                System.out.printf("%s already in cart!\n", product.getName());
+                System.out.println("\n--------------------------------------");
+                System.out.printf("  ⚠️ %s already in cart ⚠️\n", product.getName());
+                System.out.println("--------------------------------------");
                 return;
             }
         }
@@ -33,26 +35,31 @@ public class CartServices {
         if(CartDAO.addToCart(product.getId())){
             modifyQuantity(AccountCart.getCart().size());
         } else{
-            System.out.println("Product already in cart");
+            System.out.println("\n--------------------------------------");
+            System.out.println("    ⚠️ Product already in cart ⚠️" );
+            System.out.println("--------------------------------------");
         }
-
-
     }
 
 
     public static void modifyQuantity() throws SQLException {
         int cartIndex = getCartIndex();
         if(cartIndex == 0){
-            System.out.println("==========================================");
-            System.out.println("Returning...");
+            System.out.println("--------------------------------------");
+            System.out.println("🔄 Returning...");
             return;
         }
         int stock = AccountCart.getCart().get(cartIndex - 1).getProduct().getStocks();
-        int inputQuantity = InputHelper.getRangedInt("➤ Enter order quantity [0 - " + stock + "]: ", 0, stock);
+        int inputQuantity = InputHelper.getRangedInt("➡️ Enter order quantity [1 - " + stock + "]: ", 0, stock);
+        System.out.println("--------------------------------------");
         if(inputQuantity == 0){
-            System.out.println("==========================================");
-            System.out.println("Returning...");
+            System.out.println("🔄 Returning...");
             return;
+        } else {
+            System.out.println("\n--------------------------------------");
+            System.out.println("   🟢 Quantity Has Been Updated 🟢");
+            System.out.println("--------------------------------------");
+
         }
         CartDAO.updateQuantity(AccountCart.getCart().get(cartIndex - 1).getProduct().getId(), inputQuantity);
     }
@@ -65,9 +72,13 @@ public class CartServices {
     public static void removeToCart() throws SQLException {
         int cartIndex = getCartIndex();
         if(cartIndex == 0){
-            System.out.println("==========================================");
-            System.out.println("Returning...");
+            System.out.println("--------------------------------------");
+            System.out.println("🔄 Returning...");
             return;
+        } else {
+            System.out.println("\n--------------------------------------");
+            System.out.println("  🟢 Product Successfully Removed 🟢");
+            System.out.println("--------------------------------------");
         }
         CartDAO.removeToCart(AccountCart.getCart().get(cartIndex - 1).getProduct().getId());
         AccountCart.removeToCart(cartIndex - 1);
@@ -80,35 +91,51 @@ public class CartServices {
      * */
     public static void showCart(){
         if(AccountCart.getCart().isEmpty()){
-            System.out.println("==========================================");
-            System.out.println("Cart is empty");
+            System.out.println("\n--------------------------------------");
+            System.out.println("          🛒 Cart is empty 🛒");
+            System.out.println("--------------------------------------");
             return;
         }
+
+        System.out.println("\n+------------------------------------+");
+        System.out.println("|       🛒 Cart Information 🛒       |");
+        System.out.println("+------------------------------------+");
         for(CartItem item : AccountCart.getCart()){
             int productId = item.getProduct().getId();
             String productName = item.getProduct().getName();
-            System.out.println("==========================================");
-            System.out.printf("ID: %s\n", productId);
-            System.out.printf("Name: %s\n", productName);
-            System.out.printf("Quantity: %d\n", item.getQuantity());
-            System.out.printf("Price: P%.2f\n", item.getTotalPrice());
+            System.out.printf(" ➤ Product ID  : %s\n", productId);
+            System.out.printf(" ➤ Name        : %s\n", productName);
+            System.out.printf(" ➤ Quantity    : %d\n", item.getQuantity());
+            System.out.printf(" ➤ Price       : P%.2f\n", item.getTotalPrice());
+            System.out.println("--------------------------------------");
         }
-        System.out.println("==========================================");
-        System.out.printf("Total price: P%.2f\n", AccountCart.getTotalPrice());
+        System.out.printf(" 🧾 Total price : P%.2f\n", AccountCart.getTotalPrice());
     }
 
     /**
      * <p>Used to redeem code and add all products to customerCart</p>
      * */
     public static void redeemCode() throws SQLException {
-        System.out.println("==========================================");
-        int code = InputHelper.getRangedInt("➤ Enter prescription code: ", 0);
+        System.out.println("--------------------------------------");
+        int code = InputHelper.getRangedInt("➡️ Enter prescription code: ", 0);
+
+        System.out.println("\n+--------------------------------------+");
+        System.out.println("|     ℹ️ Redeem Information ℹ️         |");
+        System.out.println("+--------------------------------------+");
+        System.out.println("| Product Name             | Quantiy   |");
+        System.out.println("+------------------------------------- +");
+
+
         if(code == 0) return;
 
         if(CartDAO.verifyRedeemCode(code)){
-            System.out.println("Successfully redeemed code");
+            System.out.println("\n+--------------------------------------+");
+            System.out.println("   🟢 Successfully redeemed code 🟢");
+            System.out.println("+--------------------------------------+");
         }else{
-            System.out.println("Code does not exist");
+            System.out.println("\n--------------------------------------");
+            System.out.println("       ⚠️ Code does not exist ⚠️");
+            System.out.println("--------------------------------------");
         }
 
     }
@@ -121,14 +148,21 @@ public class CartServices {
 
     public static void completeOrder() throws SQLException {
         //Checks if any of the item in cart has higher order quantity than stocks
+
         for (CartItem item : AccountCart.getCart()) {
             int stocks = item.getProduct().getStocks();
             int quantity = item.getQuantity();
             if (stocks < quantity) {
-                System.out.println("Order quantity is higher than stocks. Please modify your cart");
-                System.out.printf("Product name: %s\n", item.getProduct().getName());
-                System.out.printf("Available stocks: %d\n", stocks);
-                System.out.printf("Order quantity: %d\n", quantity);
+                System.out.println("\n+------------------------------------+");
+                System.out.println("|   ⚠️ Please modify your cart ⚠️   |");
+                System.out.println("+------------------------------------+");
+                System.out.println("|Order quantity is higher than stocks|");
+                System.out.println("+------------------------------------+");
+
+                System.out.printf(" ➤ Product name: %s\n", item.getProduct().getName());
+                System.out.printf(" ➤ Available stocks: %d\n", stocks);
+                System.out.printf(" ➤ Order quantity: %d\n", quantity);
+                System.out.println("--------------------------------------");
                 return;
             }
         }
@@ -141,9 +175,21 @@ public class CartServices {
             ProductDAO.reduceStocks(productId, quantity, stocks);
         }
 
-        System.out.println("==========================================");
-        System.out.printf("Congratulations, your order will soon arrive at your address: %s\n", CustomerAccount.getAddress());
-        System.out.printf("Please prepare an amount of: P%.2f\n", AccountCart.getTotalPrice());
+        if(AccountCart.getCart().isEmpty()){
+            System.out.println("\n--------------------------------------");
+            System.out.println("         ⚠️ Cart is empty ⚠️         ");
+            System.out.println("        Cannot Complete Order!        ");
+            System.out.println("--------------------------------------");
+
+        } else {
+            System.out.println("\n+------------------------------------+");
+            System.out.println("|       ✅ Congratulations! ✅       |");
+            System.out.println("+------------------------------------+");
+            System.out.println(" ➤ Your order is confirmed!");
+            System.out.printf(" ➤ It will soon arrive at: %s%n", CustomerAccount.getAddress());
+            System.out.printf(" ➤ Please prepare: P%.2f%n", AccountCart.getTotalPrice());
+            System.out.println("+------------------------------------+");
+        }
     }
 
     /**
@@ -154,10 +200,11 @@ public class CartServices {
      * @param quantity how much to add
      * */
     private static void redeemAddToCart(Product product, int quantity) throws SQLException {
+
         for(CartItem item : AccountCart.getCart()){
             if(item.getProduct().equals(product)){
-                System.out.printf("%s already in cart!\n", product.getName());
-                System.out.printf("Trying to add %d tablets to order quantity instead...\n", quantity);
+                System.out.printf(" ➤ %s already in cart!\n", product.getName());
+                System.out.printf(" + Adding %d tablets to order quantity instead...\n", quantity);
                 item.modifyQuantity(item.getQuantity() + quantity);
                 return;
             }
@@ -166,7 +213,7 @@ public class CartServices {
         //Add to local cart
         AccountCart.addToCart(new CartItem(product, quantity));
         //Modify quantity
-        System.out.printf("Adding %s - %d tablets to cart...\n", product.getName(), quantity);
+        System.out.printf("| %-24s | %03d Added |\n", product.getName(), quantity);
         CartDAO.addToCart(product.getId());
         AccountCart.getCart().getLast().modifyQuantity(quantity);
     }
@@ -174,21 +221,24 @@ public class CartServices {
     private static int getCartIndex(){
         int cartIndex = 1;
         if(AccountCart.getCart().isEmpty()){
-            System.out.println("==========================================");
-            System.out.println("Cart is empty");
+            System.out.println("\n--------------------------------------");
+            System.out.println("          🛒 Cart is empty 🛒");
+            System.out.println("--------------------------------------");
         } else{
+            System.out.println("\n+------------------------------------+");
+            System.out.println("|          🛒 Modify Cart 🛒         |");
+            System.out.println("+------------------------------------+");
             for(CartItem item : AccountCart.getCart()){
-                System.out.println("==========================================");
-                System.out.printf("[%s] Cart item number [%s]\n", cartIndex, cartIndex);
-                System.out.printf("Product name: %s\n", item.getProduct().getName());
-                System.out.printf("Quantity: %d\n", item.getQuantity());
-                System.out.printf("Price: %.2f\n", item.getTotalPrice());
+                System.out.printf(" ➤ Cart item number : %s\n", cartIndex);
+                System.out.printf(" ➤ Product name     : %s\n", item.getProduct().getName());
+                System.out.printf(" ➤ Quantity         : %d\n", item.getQuantity());
+                System.out.printf(" ➤ Price            : %.2f\n", item.getTotalPrice());
+                System.out.println("--------------------------------------");
                 cartIndex++;
             }
         }
-        System.out.println("==========================================");
-        System.out.println("[0] Return to cart [0]");
-        return InputHelper.getRangedInt("➤ Enter cart ID [0 - " + AccountCart.getCart().size() + "]: ", 0, AccountCart.getCart().size());
+        System.out.println("| 0 | Return to cart");
+        return InputHelper.getRangedInt("➡️ Enter cart ID [0 - " + AccountCart.getCart().size() + "]: ", 0, AccountCart.getCart().size());
     }
 
     /**
@@ -199,12 +249,16 @@ public class CartServices {
      * */
     private static void modifyQuantity(int cartIndex) throws SQLException {
         int stock = AccountCart.getCart().get(cartIndex - 1).getProduct().getStocks();
-        int inputQuantity = InputHelper.getRangedInt("➤ Enter order quantity [0 - " + stock + "]: ", 0, stock);
+        int inputQuantity = InputHelper.getRangedInt("➡️  Enter order quantity [0 - " + stock + "]: ", 0, stock);
+        System.out.println("------------------------------------------");
         if(inputQuantity == 0){
-            System.out.println("Returning...");
+            System.out.println("🔄 Returning...");
             return;
         }
         CartDAO.updateQuantity(AccountCart.getCart().get(cartIndex - 1).getProduct().getId(), inputQuantity);
-        System.out.printf("%s - %d tablets successfully added to cart\n", AccountCart.getCart().get(cartIndex - 1).getProduct().getName(), inputQuantity);
+        System.out.println("\n------------------------------------------");
+        System.out.printf("     🟢 %s - %d tablets 🟢\n", AccountCart.getCart().get(cartIndex - 1).getProduct().getName(), inputQuantity);
+        System.out.println("    tablets successfully added to cart");
+        System.out.println("------------------------------------------");
     }
 }

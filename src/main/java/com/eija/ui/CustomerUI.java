@@ -9,16 +9,16 @@ public class CustomerUI {
 
     static void dashBoard() throws SQLException {
         while(true){
-            System.out.println("==========================================");
-            System.out.println("    \uD83C\uDFE5Welcome to MediBuddy");
-            System.out.println("==========================================");
-            System.out.println(" [1] Products [1]");
-            System.out.println(" [2] Cart [2]");
-            System.out.println(" [3] Account Details [3]");
-            System.out.println(" [0] Log out [0]");
-            System.out.println("==========================================");
+            System.out.println("\n+------------------------------------+");
+            System.out.println("|     🏨 Welcome to MediBuddy 🏨     |");
+            System.out.println("+------------------------------------+");
+            System.out.println("| 1 | Products                       |");
+            System.out.println("| 2 | Cart                           |");
+            System.out.println("| 3 | Account Details                |");
+            System.out.println("| 0 | Log out                        |");
+            System.out.println("+------------------------------------+");
 
-            int input = InputHelper.getRangedInt("➤ Enter desired page [0 - 3]: ", 0, 3);
+            int input = InputHelper.getRangedInt("➡️ Enter desired page [0 - 3]: ", 0, 3);
             switch (input) {
                 case 1 -> {
                     ProductDAO.loadProducts();
@@ -31,7 +31,8 @@ public class CustomerUI {
                     AccountUI.showAccountDetails();
                 }
                 case 0 -> {
-                    System.out.println("Account successfully logged out");
+                    System.out.println("------------------------------------------");
+                    System.out.println("🟢 Account successfully logged out");
                     return;
                 }
             }

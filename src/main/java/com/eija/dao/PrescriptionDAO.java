@@ -23,7 +23,7 @@ public class PrescriptionDAO {
                 code = resultSet.getInt("max(code)");
             }
         }catch (SQLException e){
-            DatabaseError.showError("Error in encoding products in redeem code", e.getErrorCode());
+            DatabaseError.showError("⚠️ Error in encoding products in redeem code ⚠️", e.getErrorCode());
         }finally {
             connection.close();
         }
@@ -43,11 +43,11 @@ public class PrescriptionDAO {
         }catch (SQLIntegrityConstraintViolationException e){
             return false;
         } catch (SQLException e){
-            DatabaseError.showError("Error in encoding products in redeem code", e.getErrorCode());
+            DatabaseError.showError("⚠️ Error in encoding products in redeem code ⚠️", e.getErrorCode());
+            return false;
         }finally {
             connection.close();
         }
-        System.out.println("Product successfully added to prescription");
         return true;
     }
 
