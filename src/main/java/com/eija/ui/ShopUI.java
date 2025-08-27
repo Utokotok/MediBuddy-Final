@@ -12,7 +12,16 @@ import com.eija.utilities.InputHelper;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+
 public class ShopUI {
+    /**
+     * <p>
+     *     This displays the UI for the user's product type menu.
+     *     The user is prompted to select 0-2.
+     *     Options include: To view over the counter products, to view prescripted products,
+     *     and to return to dashboard.
+     * </p>
+     */
     static void selectType() throws SQLException {
         while(true){
             System.out.println("\n+------------------------------------+");
@@ -31,6 +40,17 @@ public class ShopUI {
             selectCategory(ProductType.getTypeByPrompt(input));
         }
     }
+
+    /**
+     * <p>
+     *     This displays the UI of product category selection
+     *     The user is prompted to select 0-9
+     *     Options include: categories of the products, to show all products,
+     *     and to return to the product type selection page.
+     * </p>
+     * @param type contains the type of the product
+     * @throws SQLException if there is an error with the database, loading products, or displaying categories
+     */
 
     private static void selectCategory(ProductType type) throws SQLException {
         while(true){
@@ -68,6 +88,15 @@ public class ShopUI {
         }
     }
 
+    /**
+     * <p>
+     *     This displays the UI for adding products to cart.
+     *     User is prompted to select 0 and 1 after selecting a product.
+     *     Choices include: add to cart and to return to product selection.
+     * </p>
+     * @param productList list of products for user to select
+     * @throws SQLException if there is an error with the database or product transaction
+     */
     private static void addProduct(ArrayList<Product> productList) throws SQLException {
         while(true){
             ProductDAO.loadProducts();
@@ -108,6 +137,12 @@ public class ShopUI {
         }
     }
 
+    /**
+     * <p>
+     *     This displays the UI for the product's information
+     * </p>
+     * @param productList the list of products ready for viewing
+     */
     private static void viewProduct(ArrayList<Product> productList) throws SQLException {
         while(true){
             ProductServices.showShortProducts(productList);

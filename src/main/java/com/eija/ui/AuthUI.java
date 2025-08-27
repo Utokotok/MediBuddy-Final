@@ -9,7 +9,7 @@ import java.sql.SQLException;
 
 public class AuthUI {
     /**
-     * <p>This function makes user select from either logging in or signing up an ccount</p>
+     * <p>This function makes user select from either logging in or signing up an account</p>
      * */
     public static void loginOrSignup() throws SQLException {
         while (true) {

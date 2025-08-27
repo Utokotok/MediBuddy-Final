@@ -9,6 +9,15 @@ import com.eija.utilities.InputHelper;
 import java.sql.SQLException;
 
 public class CartUI {
+    /**
+     * <p>
+     *     This displays the Cart UI of the current user's account.
+     *     Prompts the user to select 0 to 5. Options include show items in cart,
+     *     modify item quantity, remove item, redeem code, complete an order,
+     *     or to return to dashboard.
+     * </p>
+     * @throws SQLException if there is an error during the input and cart transaction
+     */
     static void selectCartAction() throws SQLException {
         while(true){
             System.out.println("\n+------------------------------------+");

@@ -10,12 +10,24 @@ import com.eija.utilities.DatabaseError;
 
 import java.sql.*;
 
+/**
+ * Data Access Object (DAO) class that manages customer cart operations.
+ * <p>
+ * Provides methods to load, update, add, and remove cart items, as well as
+ * verify redeem codes. All operations interact directly with the database.
+ * </p>
+ */
 public class CartDAO {
     /**
+     * Loads all the products of the current customer account into its cart.
      * <p>
-     *     Loads all the products of customer account to its cart
+     * Fetches items from the {@code customer_cart} table and populates the
+     * in-memory cart with their details, updating each item's total price
+     * and recalculating the cart total.
      * </p>
-     * */
+     *
+     * @throws SQLException if a database access error occurs
+     */
     public static void loadCustomerCart() throws SQLException {
         AccountCart.getCart().clear();
         Connection SQLConnection = DatabaseConnection.getConnection();
@@ -47,12 +59,12 @@ public class CartDAO {
 
 
     /**
-     * <p>
-     *     Updates the quantity of a product from the customer cart database
-     * </p>
-     * @param productId product_id of changed quantity
-     * @param quantity set to how much
-     * */
+     * Updates the quantity of a product in the {@code customer_cart} table.
+     *
+     * @param productId the ID of the product whose quantity is updated
+     * @param quantity  the new quantity to set
+     * @throws SQLException if a database access error occurs
+     */
     public static void updateQuantity(int productId, int quantity) throws SQLException {
         Connection connection = DatabaseConnection.getConnection();
         try{
@@ -70,11 +82,13 @@ public class CartDAO {
     }
 
     /**
-     * <p>
-     *     Handles addition of products from customer cart database
-     * </p>
-     * @param productId what product to add
-     * */
+     * Adds a product to the {@code customer_cart} table.
+     *
+     * @param productId the ID of the product to add
+     * @return true if the product was successfully added,
+     *         false if the product already exists or a database error occurred
+     * @throws SQLException if a database access error occurs
+     */
     public static boolean addToCart(int productId) throws SQLException {
         Connection connection = DatabaseConnection.getConnection();
         try{
@@ -95,11 +109,11 @@ public class CartDAO {
     }
 
     /**
-     * <p>
-     *     Handles removal of item from customer cart database
-     * </p>
-     * @param productId what item to remove
-     * */
+     * Removes a product from the {@code customer_cart} table.
+     *
+     * @param productId the ID of the product to remove
+     * @throws SQLException if a database access error occurs
+     */
     public static void removeToCart(int productId) throws SQLException {
         Connection connection = DatabaseConnection.getConnection();
         try{
@@ -116,12 +130,16 @@ public class CartDAO {
     }
 
     /**
+     * Verifies whether a redeem code exists in the {@code redeem_code} table.
      * <p>
-     *     Handles retrieving all items of redeem code from database
+     * If the code is valid, it is applied to the cart using
+     * {@link CartServices#encodeRedeemCode(ResultSet)}.
      * </p>
-     * @param code redeem code
-     * @return true if redeem code exists, false if not
-     * */
+     *
+     * @param code the redeem code to verify
+     * @return true if the redeem code exists and was applied, false otherwise
+     * @throws SQLException if a database access error occurs
+     */
     public static boolean verifyRedeemCode(int code) throws SQLException {
         ResultSet result = null;
         Connection connection = DatabaseConnection.getConnection();

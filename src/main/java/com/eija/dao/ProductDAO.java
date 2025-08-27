@@ -9,12 +9,22 @@ import com.eija.enums.ProductCategory;
 import com.eija.utilities.DatabaseConnection;
 import com.eija.utilities.DatabaseError;
 
+/**
+ * <p>
+ * Data Access Object (DAO) class responsible for interacting with the product
+ * </p>
+ */
 public class ProductDAO {
     /**
+     * Loads all products from the <code>product</code> table into
+     * the {@link ProductCatalog}'s product list.
      * <p>
-     *     Loads all product to the ProductCatalog productList arraylist
+     * Each product record retrieved from the database is mapped into
+     * a {@link Product} object and stored inside {@link ProductCatalog}.
      * </p>
-     * */
+     *
+     * @throws SQLException if a database access error occurs
+     */
     public static void loadProducts() throws SQLException {
         ProductCatalog.clearList();
         Connection connection = DatabaseConnection.getConnection();
@@ -43,6 +53,18 @@ public class ProductDAO {
         connection.close();
     }
 
+    /**
+     * <p>
+     * Reduces a specific product's quantity in the SQL database.
+     *
+     * Updates the product's quantity in the database by subtracting the specified quantity to
+     * the current stock value of the product.
+     * </p>
+     * @param productId contains the ID of the product
+     * @param quantity contains the quantity to subtract to the current stock of the product
+     * @param stocks contains the current stock of the product
+     * @throws SQLException if there is an error in the update or connection with the database
+     */
     public static void reduceStocks(int productId, int quantity, int stocks) throws SQLException {
         Connection SQLConnection = DatabaseConnection.getConnection();
         try{

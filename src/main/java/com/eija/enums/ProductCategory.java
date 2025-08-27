@@ -55,6 +55,12 @@ public enum ProductCategory {
         return category.toString().charAt(0) + category.toString().substring(1).toLowerCase();
     }
 
+    /**
+     * <p>
+     *     Display UI for product categories.
+     *     Shows ID and product name
+     * </p>
+     */
     public static void showCategory() {
         System.out.println("\n+----------------------------------------+");
         System.out.println("|       🩹 MediBuddy - Categories        |");

@@ -3,6 +3,11 @@ package com.eija.ui;
 import com.eija.models.account.CustomerAccount;
 
 public class AccountUI {
+    /**
+     * <p>
+     *     This displays the current user's account details
+     * </p>
+     */
     static void showAccountDetails(){
         System.out.println("\n+-------------------------------------+");
         System.out.println("|  ⚙️ MediBuddy - Account Details ⚙️  |");

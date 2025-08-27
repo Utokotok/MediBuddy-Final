@@ -33,16 +33,34 @@ public class DatabaseConfig {
         password = databaseProperties.getProperty("password");
     }
 
+    /**
+     * <p>
+     *     Gets the URL of database
+     * </p>
+     * @return database connection URL as string
+     */
     public static String getUrl(){
         getDatabaseConfig();
         return url;
     }
 
+    /**
+     * <p>
+     *     Gets the username of database
+     * </p>
+     * @return database username as string
+     */
     public static String getUser(){
         getDatabaseConfig();
         return user;
     }
 
+    /**
+     * <p>
+     *     Gets the password of the database
+     * </p>
+     * @return database password as string
+     */
     public static String getPassword(){
         getDatabaseConfig();
         return password;

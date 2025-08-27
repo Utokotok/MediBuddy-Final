@@ -81,6 +81,14 @@ public class InputHelper {
         }
     }
 
+    /**
+     * <p>
+     *     Prompts the user to enter a valid product ID.
+     *     User must input 0.
+     * </p>
+     * @param prompt message shown to the user
+     * @return input which is the product ID
+     */
     public static int getZero(String prompt){
         int input;
         while(true){
@@ -99,6 +107,13 @@ public class InputHelper {
         }
     }
 
+    /**
+     * <p>
+     *      Prompts the user to enter a valid integer.
+     * </p>
+     * @param prompt a string that is displayed to the user
+     * @return valid integer entered by the user
+     */
     public static int getValidInt(String prompt){
         int input = 0;
         System.out.print(prompt);
@@ -125,10 +140,21 @@ public class InputHelper {
         }
     }
 
+    /**
+     * <p>
+     *      Trims leading and trailing whitespace
+     * </p>
+     * @return trimmed string entered by user
+     */
     public static String getValidString(){
         return scanner.nextLine().trim();
     }
 
+    /**
+     * <p>
+     *     For clearing the scanner buffer and avoiding left over input
+     * </p>
+     */
     public static void flushScanner(){
         scanner.nextLine();
     }

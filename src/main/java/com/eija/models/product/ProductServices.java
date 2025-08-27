@@ -8,8 +8,19 @@ import com.eija.ui.ShopUI;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+/**
+ * Provides services and utilities for displaying and filtering products.
+ */
 public class ProductServices {
 
+    /**
+     * <p>
+     *     Display all the details of the product.
+     * Displays the full description of a product, including ID, name,
+     * type, category, price, stock, and detailed description.
+     *</p>
+     * @param product the product to display
+     */
     public static void showFullDescription(Product product){
         System.out.println("\n+----------------------------------------+");
         System.out.println(" ➤ Name        : " + product.getName());
@@ -22,6 +33,13 @@ public class ProductServices {
         System.out.println("------------------------------------------");
     }
 
+    /**
+     * <p>
+     *     Displays the product and its short description
+     * </p>
+     * @param productList list of products
+     * @throws SQLException if a database error occurs
+     */
     public static void showShortProducts(ArrayList<Product> productList) throws SQLException {
         ProductCategory category = productList.getFirst().getCategory();
         System.out.println("\n+--------------------------------------------------------+");
@@ -39,6 +57,14 @@ public class ProductServices {
         }
     }
 
+    /**
+     * <p>
+     *     Filter the products by its product type.
+     * </p>
+     * @param type product type to filter by
+     * @return list of all filtered products by its type
+     * Filters all products in the catalog by the given type.
+     */
     public static ArrayList<Product> filterType(ProductType type){
         ArrayList<Product> filteredProducts = new ArrayList<>();
         for(Product product : ProductCatalog.getProductsList()){
@@ -47,6 +73,15 @@ public class ProductServices {
         return filteredProducts;
     }
 
+    /**
+     * <p>
+     *     Filter the products by its category.
+     *     If no product match, null is returned.
+     * </p>
+     * @param productList list of product to filter
+     * @param category product category to filter by
+     * @return all filtered products || return null if no match is found
+     */
     public static ArrayList<Product> filterCategory(ArrayList<Product> productList, ProductCategory category){
         ArrayList<Product> filteredProducts = new ArrayList<>();
         for(Product product : productList){

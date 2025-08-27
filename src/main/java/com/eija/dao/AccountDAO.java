@@ -6,12 +6,30 @@ import com.eija.models.account.DoctorAccount;
 import com.eija.utilities.DatabaseConnection;
 import com.eija.models.account.CustomerAccount;
 import com.eija.utilities.DatabaseError;
-
+/**
+ * Data Access Object (DAO) for customer accounts.
+ * <p>
+ * Provides methods for saving new accounts, authenticating user logins,
+ * and setting customer session data after successful login.
+ * </p>
+ */
 public class AccountDAO {
     /**
-     * <p>This function saves a new account to the database</p>
-     * @return returns true if successfully saved, false if there is a duplicate username
-     * */
+     * Saves a new customer account to the database.
+     * <p>
+     * Inserts the provided user details into the {@code customer_account} table.
+     * If the username already exists, account creation fails.
+     * </p>
+     *
+     * @param username    desired username (must be unique)
+     * @param password    account password
+     * @param fullName    customer's full name
+     * @param age         customer's age
+     * @param address     customer's address
+     * @param phoneNumber customer's phone number
+     * @return {@code true} if the account was saved, {@code false} if the username already exists or an error occurs
+     * @throws SQLException if a database error occurs
+     */
     public static boolean saveNewAccount(String username, String password, String fullName, int age, String address, String phoneNumber) throws SQLException {
         String SQLStatement = "insert into customer_account (username, password, full_name, age, address, phone_number) values (?, ?, ?, ?, ?, ?);";
         Connection SQLConnection = DatabaseConnection.getConnection();
@@ -39,11 +57,17 @@ public class AccountDAO {
     }
 
     /**
+     * Authenticates a user login by verifying username and password.
      * <p>
-     *     Checks if username exists.
+     * If authentication succeeds, the account details are loaded into
+     * the session via {@link #setCustomerSession(Connection connection, String username, String password)}.
      * </p>
-     * @return returns the password of the username if it exists, null if not
-     * */
+     *
+     * @param username input username
+     * @param password input password
+     * @return {@code true} if credentials are valid, otherwise {@code false}
+     * @throws SQLException if a database error occurs
+     */
     public static boolean authLogin(String username, String password) throws SQLException {
         try{
             Connection connection = DatabaseConnection.getConnection();
@@ -66,6 +90,17 @@ public class AccountDAO {
         return true;
     }
 
+    /**
+     * Authenticates a doctor login by verifying username and password.
+     * <p>
+     * If authentication succeeds, the account details are loaded into
+     * the session via {@link #setDoctorSession(Connection, String, String)}.
+     * </p>
+     *
+     * @param username input username
+     * @param password input password
+     * @return {@code true} if credentials are valid, otherwise {@code false}
+     */
     public static boolean doctorLogin(String username, String password) {
         try{
             Connection connection = DatabaseConnection.getConnection();
@@ -89,13 +124,17 @@ public class AccountDAO {
 
 
     /**
+     * Loads customer session data after successful login.
      * <p>
-     *     This is a function for encoding a customer account information to static attributes of CustomerAccount, given that the username and password is a match.
+     * Retrieves the full account details from {@code customer_account}
+     * and sets them into {@link CustomerAccount}.
      * </p>
-     * @param connection instance of a sql connection
-     * @param username input username
-     * @param password input password
-     * */
+     *
+     * @param connection active SQL connection
+     * @param username   input username
+     * @param password   input password
+     * @throws SQLException if a database error occurs
+     */
     private static void setCustomerSession(Connection connection, String username, String password) throws SQLException{
         try{
             String query = "select * from customer_account where username = ?";
@@ -124,6 +163,18 @@ public class AccountDAO {
         }
     }
 
+    /**
+     * Loads doctor session data after successful login.
+     * <p>
+     * Retrieves the doctor details from {@code doctor_account}
+     * and sets them into {@link DoctorAccount}.
+     * </p>
+     *
+     * @param connection active SQL connection
+     * @param username   input username
+     * @param password   input password
+     * @throws SQLException if a database error occurs
+     */
     private static void setDoctorSession(Connection connection, String username, String password) throws SQLException{
         try{
             String query = "select * from doctor_account where username = ?";

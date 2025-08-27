@@ -12,8 +12,20 @@ import com.eija.utilities.InputHelper;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+/**
+ * Provides services for creating, modifying, and managing prescriptions.
+ * Includes adding/removing products, updating quantities, and displaying products.
+ */
 public class PrescriptionServices {
 
+    /**
+     * <p>
+     *     Prompts doctor user to enter a product ID and specify quantity on
+     *     how many to add to the prescription cart.
+     * </p>
+     * @param prescription where a product will be added to
+     * @throws SQLException if there is a database error to the encoding of product
+     */
     public static void addToList(Prescription prescription) throws SQLException {
         System.out.println("\n+-------------------------------+");
         System.out.println("|     📋 Select a Product 📋    |");
@@ -55,6 +67,14 @@ public class PrescriptionServices {
         }
     }
 
+    /**
+     * <p>
+     *      Displays a list of all available products with a short description,
+     *      then prompts the user to select a product and its quantity to create
+     *      a new prescription based on the product selected.
+     * </p>
+     * @throws SQLException if there is an error with the database during the prescription
+     */
     public static void createList() throws SQLException {
         ProductDAO.loadProducts();
         System.out.println("\n+-------------------------------+");
@@ -89,6 +109,13 @@ public class PrescriptionServices {
         PrescriptionDAO.encodeProduct(code, new CartItem(ProductCatalog.getProductsList().get(input - 1), quantity));
     }
 
+    /**
+     * <p>
+     *     Displays all prescription codes and Prompts the user into selecting to remove
+     *     the prescription from the system.
+     * </p>
+     * @throws SQLException if there is an error with the database during the removing of the prescription
+     */
     public static void removeList() throws SQLException {
         ArrayList<Integer> codeList = getCodeList();
         System.out.println("\n--------------------------------------");
@@ -114,6 +141,13 @@ public class PrescriptionServices {
         System.out.println("-----------------------------------------------");
     }
 
+    /**
+     * <p>
+     *     User will remove a product from the prescription list
+     * </p>
+     * @param prescription object containing the product list
+     * @throws SQLException if there is an error with the database during the removing of product in the prescription
+     */
     public static void removeFromList(Prescription prescription) throws SQLException {
         int i = 1;
         System.out.println("\n+------------------------------------+");
@@ -141,6 +175,13 @@ public class PrescriptionServices {
         System.out.println("--------------------------------------------");
     }
 
+    /**
+     * <p>
+     *     User will modify the quantity of a product in the prescription
+     * </p>
+     * @param prescription object containing the product list
+     * @throws SQLException if there is an error with the database during the updating of product quantity
+     */
     public static void modifyQuantity(Prescription prescription) throws SQLException {
         int i = 1;
         System.out.println("\n+-------------------------------+");
@@ -178,6 +219,12 @@ public class PrescriptionServices {
         System.out.println("---------------------------------");
     }
 
+    /**
+     * <p>
+     *     Displays the product name and its quantity in the prescription
+     * </p>
+     * @param prescription object containing the product list in the prescription
+     */
     public static void showProducts(Prescription prescription){
         System.out.println("+--------------------------------------------+");
         System.out.println("| # | Product Name             | Tablets     |");
@@ -193,6 +240,12 @@ public class PrescriptionServices {
         }
     }
 
+    /**
+     * <p>
+     *     Get all list of prescription codes from the prescription list
+     * </p>
+     * @return list of prescription codes
+     */
     public static ArrayList<Integer> getCodeList(){
         ArrayList<Integer> codeList = new ArrayList<>();
         for(Prescription prescription : PrescriptionList.getPrescriptionList()){

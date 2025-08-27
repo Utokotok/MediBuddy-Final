@@ -7,6 +7,14 @@ import java.sql.SQLException;
 
 public class CustomerUI {
 
+    /**
+     * <p>
+     *     This displays the dashboard of 'MediBuddy'.
+     *     Users are prompted to select 0 to 3.
+     *     Options include: Products, Cart, Account details, and log out
+     * </p>
+     * @throws SQLException if there is an error with the database or loading products, cart, and account details
+     */
     static void dashBoard() throws SQLException {
         while(true){
             System.out.println("\n+------------------------------------+");

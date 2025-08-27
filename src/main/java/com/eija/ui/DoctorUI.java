@@ -11,6 +11,16 @@ import com.eija.utilities.InputHelper;
 import java.sql.SQLException;
 
 public class DoctorUI {
+
+    /**
+     * <p>
+     *     This displays the UI of the doctor's dashboard.
+     *     Doctor is prompted to select 0-3.
+     *     Options include: to show prescriptions, to create new prescriptions,
+     *     and to remove a prescription.
+     * </p>
+     * @throws SQLException if there is an error with the database or showing/creating/removing prescriptions
+     */
     public static void dashBoard() throws SQLException {
         while(true){
             System.out.println("\n+------------------------------------+");

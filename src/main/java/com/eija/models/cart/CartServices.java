@@ -12,6 +12,12 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.InputMismatchException;
 
+/**
+ * The {@code CartServices} class provides higher-level operations
+ * for managing the shopping cart, including adding products, modifying
+ * quantities, removing items, redeeming codes, and completing orders.
+ */
+
 public class CartServices {
     /**
      * <p>
@@ -41,7 +47,14 @@ public class CartServices {
         }
     }
 
-
+    /**
+     * Modifies the quantity of a product in the cart.
+     * <p>
+     * Prompts the user to select a product from the cart and enter a new quantity.
+     * </p>
+     *
+     * @throws SQLException if a database error occurs
+     */
     public static void modifyQuantity() throws SQLException {
         int cartIndex = getCartIndex();
         if(cartIndex == 0){
@@ -65,10 +78,14 @@ public class CartServices {
     }
 
     /**
+     * Removes a product from the customer's cart.
      * <p>
-     *     Call to remove an item from customerCart
+     * Prompts the user to select a product from the cart to remove.
+     * Updates both the local cart and the database.
      * </p>
-     * */
+     *
+     * @throws SQLException if a database error occurs
+     */
     public static void removeToCart() throws SQLException {
         int cartIndex = getCartIndex();
         if(cartIndex == 0){
@@ -113,8 +130,10 @@ public class CartServices {
     }
 
     /**
-     * <p>Used to redeem code and add all products to customerCart</p>
-     * */
+     * Redeems a prescription code to add all associated products to the customer's cart.
+     *
+     * @throws SQLException if a database error occurs
+     */
     public static void redeemCode() throws SQLException {
         System.out.println("--------------------------------------");
         int code = InputHelper.getRangedInt("➡️ Enter prescription code: ", 0);
@@ -140,12 +159,26 @@ public class CartServices {
 
     }
 
+    /**
+     * <p>
+     *      This inputs the products in the redeem code into the cart
+     * </p>
+     * @param result the ResultSet containing product_id and quantity columns
+     * @throws SQLException if there is an error in the connection with the database.
+     */
     public static void encodeRedeemCode(ResultSet result) throws SQLException {
         do{
             redeemAddToCart(ProductCatalog.getProductsList().get(result.getInt("product_id") - 1), result.getInt("quantity"));
         }while(result.next());
     }
 
+    /**
+     * <p>
+     *      Complete the order of the customer by validating the stocks of the product
+     *</p>
+     *
+     * @throws SQLException if there is an error during the cart operations or in the connection with the database.
+     */
     public static void completeOrder() throws SQLException {
         //Checks if any of the item in cart has higher order quantity than stocks
 
@@ -193,12 +226,16 @@ public class CartServices {
     }
 
     /**
+     * Adds items from a redeemed prescription code to the local cart.
      * <p>
-     *     Handles adding items from redeem code. Increments quantity if product is already at cart.
+     * If the product already exists, increments the quantity.
+     * Updates both the local cart and database.
      * </p>
-     * @param product product to add
-     * @param quantity how much to add
-     * */
+     *
+     * @param product  the product to add
+     * @param quantity the quantity to add
+     * @throws SQLException if a database error occurs
+     */
     private static void redeemAddToCart(Product product, int quantity) throws SQLException {
 
         for(CartItem item : AccountCart.getCart()){
@@ -219,6 +256,15 @@ public class CartServices {
         AccountCart.getCart().getLast().modifyQuantity(product.getId(), quantity);
     }
 
+    /**
+     * <p>
+     *      Display the contents of the cart with item details
+     *
+     *      If the cart is empty, 'cart is empty' is printed.
+     *      Else, each item with its details and index will be listed
+     * </p>
+     * @return the index selected by the user
+     */
     private static int getCartIndex(){
         int cartIndex = 1;
         if(AccountCart.getCart().isEmpty()){
@@ -243,11 +289,14 @@ public class CartServices {
     }
 
     /**
+     * Modifies the quantity of a product at a given index in the cart.
      * <p>
-     *     Call to modify quantity of product from customerCart arraylist
+     * Updates both the local cart and the database.
      * </p>
-     * @param cartIndex index of product from customerCart
-     * */
+     *
+     * @param cartIndex the index of the cart item to modify
+     * @throws SQLException if a database error occurs
+     */
     private static void modifyQuantity(int cartIndex) throws SQLException {
         int stock = AccountCart.getCart().get(cartIndex - 1).getProduct().getStocks();
         int inputQuantity = InputHelper.getRangedInt("➡️  Enter order quantity [0 - " + stock + "]: ", 0, stock);
