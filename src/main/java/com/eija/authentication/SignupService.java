@@ -37,6 +37,7 @@ public class SignupService {
             }
             if(age < 18) throw new InvalidAge();
         } catch (InvalidAge e) {
+            System.out.println("--------------------------------------");
             System.out.println(e.getMessage());
             System.out.println("\n--------------------------------------");
             System.out.println("  ⚠️ Account creation terminated ⚠️");

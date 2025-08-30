@@ -44,8 +44,11 @@ public class AccountDAO {
             statement.setString(6, phoneNumber);
             statement.executeUpdate();
         } catch(SQLIntegrityConstraintViolationException e) {
-            System.out.println("Duplicate username");
-            System.out.println("==========================================");
+            System.out.println("--------------------------------------");
+            System.out.println("        ❗Duplicate username❗");
+            System.out.println("\n--------------------------------------");
+            System.out.println("  ⚠️ Account creation terminated ⚠️");
+            System.out.println("--------------------------------------");
             return false;
         } catch (SQLException e) {
             DatabaseError.showError("Error saving new account", e.getErrorCode());

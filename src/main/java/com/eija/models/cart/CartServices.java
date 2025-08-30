@@ -308,7 +308,7 @@ public class CartServices {
         CartDAO.updateQuantity(AccountCart.getCart().get(cartIndex - 1).getProduct().getId(), inputQuantity);
         System.out.println("\n------------------------------------------");
         System.out.printf("     🟢 %s - %d tablets 🟢\n", AccountCart.getCart().get(cartIndex - 1).getProduct().getName(), inputQuantity);
-        System.out.println("    tablets successfully added to cart");
+        System.out.println("  tablets successfully added to cart");
         System.out.println("------------------------------------------");
     }
 }
