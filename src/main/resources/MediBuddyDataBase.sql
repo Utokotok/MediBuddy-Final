@@ -1,7 +1,7 @@
 create database medibuddy;
 use medibuddy;
 
-/*customer accounts*/
+/*customer accounts */
 create table customer_account (
 	id int auto_increment,
     username varchar(50) unique not null,
